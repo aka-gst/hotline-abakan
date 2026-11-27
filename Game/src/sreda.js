@@ -103,7 +103,8 @@
     let impact={x:q.x+n.x*body,z:q.z+n.z*body};
     if(type==='predmet')impact={x:enemy.x,z:enemy.z};
     let end={x:q.x+n.x*.55,z:q.z+n.z*.55};
-    if(move.post==='bounce')end={x:q.x+n.x*(1.05+jitter*.25),z:q.z+n.z*(1.05+jitter*.25)};
+    // отскок уходит вбок от игрока, а не ему под ноги
+    if(move.post==='bounce'){const sd=jitter<.5?-1:1,tx=-n.z*sd,tz=n.x*sd;end={x:q.x+n.x*.7+tx*(.95+jitter*.3),z:q.z+n.z*.7+tz*(.95+jitter*.3)};}
     if(move.post==='stagger')end={x:enemy.x-ctx.dir.x*(-.45),z:enemy.z-ctx.dir.z*(-.45)};
     if(move.post==='roll'||move.post==='through'){const b=ctx.feature.box,cx=(b.minX+b.maxX)/2,cz=(b.minZ+b.maxZ)/2;const fx=cx+(cx-q.x),fz=cz+(cz-q.z);const far=move.post==='through'?1.9:.55;end={x:fx-n.x*far,z:fz-n.z*far};}
     const h=type==='stol'?(ctx.feature.h||.75):0;
