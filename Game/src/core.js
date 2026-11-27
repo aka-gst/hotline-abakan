@@ -14,7 +14,7 @@
     targetRange:3.15, targetSnapRange:2.75,
     quickBuffer:.34, heavyBuffer:.38,
     hitStopQuick:.082, hitStopHeavy:.12, killStop:.18,
-    enemySpeed:3.05, enemySprint:4.05, enemyTokenGap:.18,
+    enemySpeed:3.55, enemySprint:4.70, enemyTokenGap:.18,
     enemySight:7.4, enemyFov:2.35, hearAttack:5.4, hearDoor:7.2, hearQuietDoor:2.25, enemyAlertRadius:6.4, searchTime:1.75,
     downedTime:2.65, finisherRange:1.18, stealthRange:1.08, stealthBackAngle:.92, doorBashRange:1.45, doorOpenTime:.18,
     softRestartDelay:.08, pipePickupRange:1.28, roomGateHalfWidth:1.12,
@@ -43,8 +43,8 @@
   });
 
   const ENEMY_WEAPONS=Object.freeze({
-    fists:{windup:.68,strike:.10,recovery:.48,range:1.48,tell:'punch'},
-    pipe:{windup:.86,strike:.13,recovery:.62,range:1.98,tell:'pipe'}
+    fists:{windup:.50,strike:.09,recovery:.36,range:1.48,tell:'punch'},
+    pipe:{windup:.64,strike:.12,recovery:.46,range:1.98,tell:'pipe'}
   });
 
   const GATES=Object.freeze([
