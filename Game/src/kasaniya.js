@@ -12,6 +12,7 @@
   function build(){
     if(document.getElementById('tk'))return;
     document.body.classList.add('touch');
+    wordsMode();
     const root=document.createElement('div');root.id='tk';
     root.innerHTML='<div id="tkStick"><i></i></div><div id="tkButtons">'+BUTTONS.map(([k,t])=>`<button type="button" data-k="${k}"${k==='KeyJ'?' class="main"':''}>${t}</button>`).join('')+'</div>';
     document.body.appendChild(root);
@@ -28,7 +29,22 @@
       const up=e=>{e.preventDefault();b.classList.remove('on');key(k,false);};
       b.addEventListener('touchend',up,{passive:false});b.addEventListener('touchcancel',up,{passive:false});}
   }
+  // На сенсоре подсказки называют кнопки словами с экрана, а не клавишами клавиатуры.
+  const RULES=[[/SHIFT\s*—\s*[^·.]+·\s*/g,''],[/SHIFT\s*—\s*[^.]+\.\s*/g,''],
+    [/J — быстрый · K — тяжёлый/g,'УДАР — быстрый · ТЯЖЁЛЫЙ'],[/SPACE — УКЛОН/g,'УКЛОН'],[/SPACE \/ J/g,'УДАР'],[/SPACE \/ R/g,'УКЛОН'],
+    [/WASD/g,'СТИК'],[/(^|[^A-Za-z0-9])J(?![A-Za-z0-9])/g,'$1УДАР'],[/(^|[^A-Za-z0-9])K(?![A-Za-z0-9])/g,'$1ТЯЖЁЛЫЙ'],[/(^|[^A-Za-z0-9])L(?![A-Za-z0-9])/g,'$1БЛОК'],
+    [/SPACE/g,'УКЛОН'],[/(^|[^A-Za-z0-9])F(?![A-Za-z0-9])/g,'$1ДЕЙСТВИЕ'],[/(^|[^A-Za-z0-9])E(?![A-Za-z0-9])/g,'$1БРОСОК']];
+  const KEYS_RE=/WASD|SHIFT|SPACE|(^|[^A-Za-z0-9])[JKLFE](?![A-Za-z0-9])/;
+  function words(t){if(!KEYS_RE.test(t))return t;for(const [re,to] of RULES)t=t.replace(re,to);return t;}
+  function fixNode(n){if(n.nodeType===3){const w=words(n.nodeValue);if(w!==n.nodeValue)n.nodeValue=w;}else if(n.nodeType===1&&n.id!=='tk'&&n.tagName!=='SCRIPT')for(const c of n.childNodes)fixNode(c);}
+  function wordsMode(){
+    const keys=document.querySelector('.keys');
+    if(keys)keys.innerHTML='<b>СТИК</b> движение <b>УДАР</b> быстрый <b>ТЯЖЁЛЫЙ</b> тяжёлый/свалить <b>БЛОК</b> блок/parry <b>УКЛОН</b> уклон <b>ДЕЙСТВИЕ</b> контекст <b>БРОСОК</b> бросить трубу';
+    fixNode(document.body);
+    new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')fixNode(m.target);else for(const n of m.addedNodes)fixNode(n);}})
+      .observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
   if(coarse())build();
   window.addEventListener('touchstart',build,{once:true,passive:true});
-  window.HA_TOUCH={build};
+  window.HA_TOUCH={build,words};
 })();
