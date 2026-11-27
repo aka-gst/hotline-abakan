@@ -1,0 +1,11 @@
+{
+  "name": "site-shell",
+  "version": "1.1.0",
+  "source": "сведено из technomagic/src/pulse.js, stealth/src/pulse.js (счётчик) и pulse-spb/Files/ui/site-shell.js (кнопка с тремя исходами, метка test:); не байт-копия — общий слой",
+  "needs": {},
+  "files": {
+    "src/index.js": "ee0ea7dfbe18a044f2aaa7fdc455f8b2ef2fcb816db5606018f20ba7ff578393",
+    "src/pulse.js": "41b5afa3bd7057a49e6360b30f4565c35ebfcc11f649deb3906211e27a8e46fb",
+    "src/vyhod.js": "a3e07270efa6f7a9800636653e5597b4783bda61706e8a589f14ea6881275795"
+  }
+}

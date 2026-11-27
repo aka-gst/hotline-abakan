@@ -44,3 +44,9 @@ body.touch #tip{display:none}
 @media(max-height:500px){body.touch #lesson{left:160px;right:auto;bottom:16px;max-width:calc(100vw - 390px);box-sizing:border-box}}
 @media(max-height:500px){#chapterCard{top:6px;max-width:300px}#chapterCard strong{font-size:22px}#chapterCard em{display:none}}
 @media(max-width:760px){#chapterCard{top:30%}}
+/* «НА САЙТ» (site-shell): всегда видна, поверх стартового экрана, касание ≥44 точек. */
+#toSite{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:21;min-height:44px;min-width:44px;box-sizing:border-box;display:flex;align-items:center;padding:0 12px;background:#050a0ee6;border:1px solid #72efff66;color:#dff8ff;font:900 10px/1 system-ui,sans-serif;letter-spacing:.1em;text-decoration:none;pointer-events:auto;touch-action:manipulation}
+#toSite.armed{border-color:#ff617c;color:#ff9fb0;max-width:190px;line-height:1.2}
+#status{right:122px}
+@media(max-width:760px){#status #room{display:none}#status{right:112px}}
+body:has(#toSite.armed) #status{visibility:hidden}

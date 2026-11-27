@@ -12,6 +12,7 @@
   <div id="vignette"></div>
   <div id="cinemaBars"><i></i><b></b></div>
 
+  <a id="toSite" href="https://aka-gst.ru/">НА САЙТ</a>
   <div id="hud">
     <div id="brand">HOTLINE ABAKAN <span>VERTICAL SLICE 12</span></div>
     <div id="objective"><small>02:14 · ЖУКОВА 3</small><strong>ЛЕСТНИЧНАЯ ПЛОЩАДКА</strong><em>Осмотрись. Первый бой начнёшь сам.</em></div>
@@ -49,5 +50,14 @@
   <script src="src/sreda.js"></script>
   <script src="src/game.js"></script>
   <script src="src/kasaniya.js"></script>
+  <script type="module">
+    // «НА САЙТ» — общий модуль site-shell (свод п.29б, п.38а): без партии уводит сразу,
+    // в начатой сцене первое нажатие спрашивает и держит адрес, второе уводит.
+    import { attachExit } from './src/vendor/site-shell@v1.1.0/src/index.js';
+    attachExit(document.getElementById('toSite'), {
+      label: 'ТОЧНО? ПРОГРЕСС СЦЕНЫ ПОТЕРЯЕТСЯ',
+      started: () => { const s = window.avto && window.avto.state(); return !!s && s.started && (s.phase === 'playing' || s.phase === 'dead'); }
+    });
+  </script>
 </body>
 </html>
