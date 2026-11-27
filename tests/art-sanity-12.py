@@ -4,9 +4,9 @@ root=Path(__file__).resolve().parents[1]
 s=(root/'Game/src/game.js').read_text()
 # mirrored from runtime scale bible so a scale regression is caught explicitly
 spec={
- 'Chair.obj':(.48,.56),'Table.obj':(1.30,2.48),'Bookcase.obj':(1.00,.38),'Door1.obj':(1.07,.16),
+ 'Chair_1.obj':(.38,.41),'Chair_2.obj':(.40,.43),'Chair_3.obj':(.40,.44),'Chair_4.obj':(.38,.41),'Table_RoundLarge.obj':(2.45,1.28),'Bookshelf.obj':(.95,.31),'Door_1.obj':(.86,.21),'NightStand_1.obj':(.65,.65),'Drawer_1.obj':(1.65,.66),
  'Kitchen_Fridge.obj':(.72,.72),'Kitchen_Oven.obj':(.57,.63),'Kitchen_Sink.obj':(.48,.53),
- 'Bathroom_WashingMachine.obj':(.78,.80),'Sofa.obj':(2.42,1.02),'Trashcan_Large.obj':(.55,.55)
+ 'Bathroom_WashingMachine.obj':(.78,.80),'Couch_Medium1.obj':(2.11,.99),'Trashcan_Large.obj':(.55,.55)
 }
 # inner face of side walls is ~4.44m
 LIMIT=4.44

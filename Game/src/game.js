@@ -195,15 +195,18 @@ const backdrop=new THREE.Mesh(new THREE.PlaneGeometry(58,21),new THREE.MeshBasic
 // SCALE BIBLE: the same asset has the same physical size in every room.
 const objLoader=THREE.OBJLoader?new THREE.OBJLoader():null;
 const PROP_SPECS=Object.freeze({
-  'Chair.obj':{h:.88,w:.48,d:.56},
-  'Table.obj':{h:.74,w:1.30,d:2.48}, // this source mesh is a long dining table, not a desk
-  'Bookcase.obj':{h:1.82,w:1.00,d:.38},
-  'Door1.obj':{h:2.06,w:1.07,d:.16},
+  // Ultimate House Interior Pack (Quaternius, CC0): w/d — габариты модели после масштаба по высоте h.
+  'Chair_1.obj':{h:.88,w:.38,d:.41},'Chair_2.obj':{h:.88,w:.40,d:.43},'Chair_3.obj':{h:.88,w:.40,d:.44},'Chair_4.obj':{h:.88,w:.38,d:.41},
+  'Table_RoundLarge.obj':{h:.74,w:2.45,d:1.28}, // длинная ось по X модели; в комнате ставится с поворотом +PI/2
+  'Bookshelf.obj':{h:1.82,w:.95,d:.31},
+  'Door_1.obj':{h:2.06,w:.86,d:.21},
+  'NightStand_1.obj':{h:.56,w:.65,d:.65},
+  'Drawer_1.obj':{h:.80,w:1.65,d:.66},
   'Kitchen_Fridge.obj':{h:1.82,w:.72,d:.72},
   'Kitchen_Oven.obj':{h:.90,w:.57,d:.63},
   'Kitchen_Sink.obj':{h:.90,w:.48,d:.53},
   'Bathroom_WashingMachine.obj':{h:.88,w:.78,d:.80},
-  'Sofa.obj':{h:.86,w:2.42,d:1.02},
+  'Couch_Medium1.obj':{h:.86,w:2.11,d:.99},
   'Trashcan_Large.obj':{h:.82,w:.55,d:.55},
   'NormalCar1.obj':{h:1.31,w:2.02,d:4.70}
 });
@@ -277,40 +280,46 @@ function damageBreakables(x,z,radius=.95,force=1){
 function resetBreakables(){for(const w of windowPanes){w.broken=false;w.pane.visible=true;}for(const b of breakables){b.x=b.homeX;b.z=b.homeZ;b.root.position.set(b.x,0,b.z);b.intact.position.set(0,b.intact.userData.y0??b.intact.position.y,0);b.broken=false;b.intact.visible=true;if(b.linkedLight)b.linkedLight.intensity=b.linkedLight.userData.baseIntensity||1.2;for(const m of b.debris){b.root.remove(m);m.geometry?.dispose?.();m.material?.dispose?.();}b.debris.length=0;}}
 // Landing / foyer — shoe bench, coat wall, seating, actual apartment door visual.
 loadProp('assets/props/Trashcan_Large.obj',{x:-3.98,y:0,z:7.65},.82,.2,0x3b484d);
-loadProp('assets/props/Bookcase.obj',{x:3.98,y:0,z:4.15},1.82,-Math.PI/2,0x5e4938);
-loadProp('assets/props/Chair.obj',{x:-3.85,y:0,z:3.85},.88,.5,0x6a493b);
-loadProp('assets/props/Door1.obj',{x:1.85,y:0,z:2.05},2.02,0,0x604938);
+loadProp('assets/props/Bookshelf.obj',{x:3.98,y:0,z:4.15},1.82,-Math.PI/2,0x5e4938);
+loadProp('assets/props/Chair_1.obj',{x:-3.85,y:0,z:3.85},.88,.5,0x6a493b);
+loadProp('assets/props/Door_1.obj',{x:1.85,y:0,z:2.05},2.02,0,0x604938);
 // Corridor — compressed domestic mess / sight-line blockers.
 solidSetpiece(4.20,-1.95,1.15,.42,.70,0x62503f,.35);decoBox(4.20,.73,-1.95,1.02,.06,.34,0x7b6048);
-loadProp('assets/props/Chair.obj',{x:-3.85,y:0,z:-3.08},.76,-.6,0x674b3d,[.75,.75]);
-loadProp('assets/props/Bookcase.obj',{x:-3.98,y:0,z:-.75},1.82,Math.PI/2,0x584536);
+loadProp('assets/props/Chair_2.obj',{x:-3.85,y:0,z:-3.08},.76,-.6,0x674b3d,[.75,.75]);
+loadProp('assets/props/Bookshelf.obj',{x:-3.98,y:0,z:-.75},1.82,Math.PI/2,0x584536);
 loadProp('assets/props/Trashcan_Large.obj',{x:3.94,y:0,z:-3.98},.82,0,0x36434a);
 // Kitchen — a real appliance wall + dining corner.
 loadProp('assets/props/Kitchen_Fridge.obj',{x:3.98,y:0,z:-8.08},1.82,Math.PI,0xb6c4c8);
 loadProp('assets/props/Kitchen_Oven.obj',{x:3.33,y:0,z:-8.10},.92,Math.PI,0x34383b,[.85,.8]);
 loadProp('assets/props/Kitchen_Sink.obj',{x:2.25,y:0,z:-8.10},.92,Math.PI,0x7b8589,[.95,.8]);
 loadProp('assets/props/Bathroom_WashingMachine.obj',{x:1.20,y:0,z:-8.08},.92,Math.PI,0xa8adae,[.90,.85]);
-loadProp('assets/props/Table.obj',{x:-2.48,y:0,z:-9.45},.82,.2,0x76543e,[1.9,1.05]);
-loadProp('assets/props/Chair.obj',{x:-4.05,y:0,z:-9.10},.78,1.1,0x684b3b,[.75,.75]);
-loadProp('assets/props/Chair.obj',{x:-1.15,y:0,z:-10.50},.72,.4,0x62483c,[.72,.72]);
+loadProp('assets/props/Table_RoundLarge.obj',{x:-2.48,y:0,z:-9.45},.82,.2+Math.PI/2,0x76543e,[1.9,1.05]);
+loadProp('assets/props/Chair_3.obj',{x:-4.05,y:0,z:-9.10},.78,1.1,0x684b3b,[.75,.75]);
+loadProp('assets/props/Chair_4.obj',{x:-1.15,y:0,z:-10.50},.72,.4,0x62483c,[.72,.72]);
 // Bedroom — bed setpiece, wardrobe, reading corner.
-loadProp('assets/props/Bookcase.obj',{x:-3.98,y:0,z:-15.72},1.82,Math.PI/2,0x594638);
-loadProp('assets/props/Chair.obj',{x:-2.85,y:0,z:-17.58},.74,.4,0x664b42,[.75,.75]);
+loadProp('assets/props/Bookshelf.obj',{x:-3.98,y:0,z:-15.72},1.82,Math.PI/2,0x594638);
+loadProp('assets/props/Chair_2.obj',{x:-2.85,y:0,z:-17.58},.74,.4,0x664b42,[.75,.75]);
 solidSetpiece(-1.55,-16.90,1.18,.62,.72,0x4d3b31,.36);decoBox(-1.55,.75,-16.90,1.05,.07,.52,0x6b5546);
-loadProp('assets/props/Chair.obj',{x:3.98,y:0,z:-18.35},.88,-.4,0x5c4339);
+loadProp('assets/props/Chair_1.obj',{x:3.98,y:0,z:-18.35},.88,-.4,0x5c4339);
 // Storage / utility — washing machine, shelves, boxes, cassette table.
 loadProp('assets/props/Bathroom_WashingMachine.obj',{x:3.94,y:0,z:-22.35},.94,Math.PI,0x9da3a4,[.90,.86]);
 solidSetpiece(3.25,-23.72,1.50,.58,.78,0x654f40,.39);decoBox(3.25,.81,-23.72,1.36,.06,.50,0x82664c);
 loadProp('assets/props/Trashcan_Large.obj',{x:-4.08,y:0,z:-24.05},.72,.2,0x39454a,[.8,.8]);
-loadProp('assets/props/Bookcase.obj',{x:-3.98,y:0,z:-22.00},1.82,Math.PI/2,0x554437);
-loadProp('assets/props/Bookcase.obj',{x:3.98,y:0,z:-25.55},1.82,-Math.PI/2,0x594637);
+loadProp('assets/props/Bookshelf.obj',{x:-3.98,y:0,z:-22.00},1.82,Math.PI/2,0x554437);
+loadProp('assets/props/Bookshelf.obj',{x:3.98,y:0,z:-25.55},1.82,-Math.PI/2,0x594637);
 // Final living room — sofa/TV/table/chairs create three distinct lanes.
-loadProp('assets/props/Sofa.obj',{x:3.58,y:0,z:-32.25},.86,-Math.PI/2,0x52303a);
+loadProp('assets/props/Couch_Medium1.obj',{x:3.58,y:0,z:-32.25},.86,-Math.PI/2,0x52303a);
 solidSetpiece(-1.75,-31.10,1.55,.82,.36,0x49372f,.18);decoBox(-1.75,.39,-31.10,1.38,.06,.70,0x745747);
-loadProp('assets/props/Chair.obj',{x:-4.02,y:0,z:-33.02},.82,.8,0x69473a,[.78,.78]);
-loadProp('assets/props/Chair.obj',{x:3.90,y:0,z:-29.95},.74,-.9,0x68483b,[.74,.74]);
-loadProp('assets/props/Bookcase.obj',{x:3.98,y:0,z:-29.65},1.82,-Math.PI/2,0x4b3a31);
+loadProp('assets/props/Chair_4.obj',{x:-4.02,y:0,z:-33.02},.82,.8,0x69473a,[.78,.78]);
+loadProp('assets/props/Chair_3.obj',{x:3.90,y:0,z:-29.95},.74,-.9,0x68483b,[.74,.74]);
+loadProp('assets/props/Bookshelf.obj',{x:3.98,y:0,z:-29.65},1.82,-Math.PI/2,0x4b3a31);
 decoBox(-.75,.44,-31.10,.22,.42,.18,0x8a6f55);decoBox(-1.10,.41,-30.85,.18,.36,.18,0x667d85);decoBox(2.10,.10,-30.30,.65,.05,.42,0x9a8b6d);
+// Дополнения из того же набора (Ultimate House Interior Pack): тумба, комод, растения, торшер. Растения и торшер — без коллайдера.
+loadProp('assets/props/NightStand_1.obj',{x:3.95,y:0,z:-14.55},.56,0,0x5a4638);
+loadProp('assets/props/Drawer_1.obj',{x:-4.10,y:0,z:-28.30},.80,Math.PI/2,0x5b4537);
+loadProp('assets/props/Houseplant_3.obj',{x:-3.85,y:0,z:6.45},1.05,0,0x3d5a3a);
+loadProp('assets/props/Houseplant_1.obj',{x:-3.80,y:0,z:-26.90},.62,.6,0x3d5a3a);
+loadProp('assets/props/Light_Floor1.obj',{x:3.88,y:0,z:-34.30},1.5,0,0x8a7a5a);
 // Outside — use the old urban kit instead of an empty plane.
 loadProp('assets/props/NormalCar1.obj',{x:10.9,y:0,z:2.7},1.31,Math.PI/2,0x263f50);
 loadProp('assets/urban/street/Streetlight_Single.obj',{x:8.2,y:0,z:5.6},3.2,0,0x2c353a);
