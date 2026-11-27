@@ -17,7 +17,8 @@ assert(/Kitchen backsplash/.test(js)&&/bedroom headboard/.test(js)&&/living-room
 assert(/function tableLamp/.test(js),'rooms get local practical lighting');
 assert(/this\.shadowBlob=new THREE\.Mesh/.test(js),'actors get grounded contact shadows');
 assert(/this\.shadowBlob\.material\.opacity=state\.state==='downed'/.test(js),'actor shadow responds to pose/state');
-assert(/const camZ=p\.z\+\(combat\?3\.55:4\.60\),camY=combat\?5\.55:6\.55/.test(js),'camera stays close enough for 3D scale and animation to read');
+assert(/combat\?3\.55:CAM_LEAD\.back/.test(js)&&/combat\?5\.55:CAM_LEAD\.height/.test(js),'combat camera stays close enough for 3D scale and animation to read');
+{const m=js.match(/const CAM_LEAD=Object\.freeze\(\{([^}]*)\}\)/);assert(m,'camera lead table exists');const v=Object.fromEntries(m[1].split(',').map(x=>x.split(':')).map(([k,n])=>[k.trim(),+n]));assert(v.down>v.up+2,'walking down the camera leads further than walking up (perspective eats the near side)');}
 assert(/SCALE BIBLE/.test(js)&&/const PROP_SPECS=Object\.freeze/.test(js),'canonical prop scale remains authoritative');
 assert(/const ACTOR_HEIGHTS=Object\.freeze/.test(js)&&/Idle_Neutral/.test(js),'human scale and animated startup remain intact');
 assert(/updateCutaway/.test(js),'denser rooms still preserve camera cutaway');
