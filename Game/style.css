@@ -43,7 +43,7 @@ body.touch #tip{display:none}
 @media(max-width:760px){body.touch #lesson{bottom:calc(160px + env(safe-area-inset-bottom))}}
 @media(max-height:500px){body.touch #lesson{left:160px;right:auto;bottom:16px;max-width:calc(100vw - 390px);box-sizing:border-box}}
 @media(max-height:500px){#chapterCard{top:6px;max-width:300px}#chapterCard strong{font-size:22px}#chapterCard em{display:none}}
-@media(max-width:760px){#chapterCard{top:30%}}
+@media(max-width:760px){#chapterCard{top:17%}}
 /* «НА САЙТ» (site-shell): всегда видна, поверх стартового экрана, касание ≥44 точек. */
 #toSite{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:21;min-height:44px;min-width:44px;box-sizing:border-box;display:flex;align-items:center;padding:0 12px;background:#050a0ee6;border:1px solid #72efff66;color:#dff8ff;font:900 10px/1 system-ui,sans-serif;letter-spacing:.1em;text-decoration:none;pointer-events:auto;touch-action:manipulation}
 #toSite.armed{border-color:#ff617c;color:#ff9fb0;max-width:190px;line-height:1.2}
@@ -53,3 +53,7 @@ body:has(#toSite.armed) #status{visibility:hidden}
 /* 28.11, dym --telefon: стартовая афиша целиком в экран на низком окне (п.7ф); кнопка >= 44 px */
 @media(max-height:520px){.poster{padding:14px 28px 14px}.poster h1{font-size:30px;margin:6px 0 8px}.poster h1 br{display:none}.poster h1 span{margin-left:.3em}.poster p,.poster .keys{display:none}.briefGrid{grid-template-columns:repeat(3,1fr);margin-top:8px}.briefGrid b{font-size:11px}#startButton{min-height:44px}}
 @media(max-width:760px){.poster{padding:20px 22px}}
+/* 28.11: на телефоне экран смерти не закрывает центр кадра — встаёт в полосу подсказки внизу (на смерти подсказка скрыта) */
+body.touch #deathPanel{top:auto;left:12px;right:12px;bottom:calc(160px + env(safe-area-inset-bottom));transform:none;text-align:left;padding:10px 13px;background:#050a0edb;border:1px solid #ffffff24;border-left:3px solid #ff6d82;box-shadow:0 8px 32px #0009}
+body.touch #deathPanel strong{font-size:28px;margin-top:2px}body.touch #deathPanel p{margin:4px 0 0}
+@media(max-height:500px){body.touch #deathPanel{left:160px;right:auto;bottom:16px;max-width:calc(100vw - 390px);box-sizing:border-box}}
