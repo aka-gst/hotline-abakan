@@ -50,3 +50,6 @@ body.touch #tip{display:none}
 #status{right:122px}
 @media(max-width:760px){#status #room{display:none}#status{right:112px}}
 body:has(#toSite.armed) #status{visibility:hidden}
+/* 28.11, dym --telefon: стартовая афиша целиком в экран на низком окне (п.7ф); кнопка >= 44 px */
+@media(max-height:520px){.poster{padding:14px 28px 14px}.poster h1{font-size:30px;margin:6px 0 8px}.poster h1 br{display:none}.poster h1 span{margin-left:.3em}.poster p,.poster .keys{display:none}.briefGrid{grid-template-columns:repeat(3,1fr);margin-top:8px}.briefGrid b{font-size:11px}#startButton{min-height:44px}}
+@media(max-width:760px){.poster{padding:20px 22px}}
