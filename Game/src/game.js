@@ -197,7 +197,8 @@ const objLoader=THREE.OBJLoader?new THREE.OBJLoader():null;
 const PROP_SPECS=Object.freeze({
   // Ultimate House Interior Pack (Quaternius, CC0): w/d — габариты модели после масштаба по высоте h.
   'Chair_1.obj':{h:.88,w:.38,d:.41},'Chair_2.obj':{h:.88,w:.40,d:.43},'Chair_3.obj':{h:.88,w:.40,d:.44},'Chair_4.obj':{h:.88,w:.38,d:.41},
-  'Table_RoundLarge.obj':{h:.74,w:2.45,d:1.28,fit:[1.50,2.42]}, // fit — AABB видимого овала при повороте в комнате (замер Fable: 1.50×2.42) // длинная ось по X модели; в комнате ставится с поворотом +PI/2
+  // Fantasy Props MegaKit [Standard] (Quaternius, CC0): прямоугольный дощатый стол на четырёх ножках; w/d — габариты после масштаба по h (модель 2.848×1.097×.813 → ×.9343), длинная ось по X модели.
+  'Table_Large.obj':{h:.76,w:2.661,d:1.025},
   'Bookshelf.obj':{h:1.82,w:.95,d:.31},
   'Door_1.obj':{h:2.06,w:.86,d:.21},
   'NightStand_1.obj':{h:.56,w:.65,d:.65},
@@ -211,7 +212,7 @@ const PROP_SPECS=Object.freeze({
   'NormalCar1.obj':{h:1.31,w:2.02,d:4.70}
 });
 // Шкаф набора светлее остальной мебели (Kd .36 против .04–.15): подмешиваем цвет дерева сильнее, чтобы не был самым ярким пятном кадра.
-const PROP_MIX=Object.freeze({'Bookshelf.obj':.92}),PROP_COLOR=Object.freeze({'Bookshelf.obj':0x2a1e16});
+const PROP_MIX=Object.freeze({'Bookshelf.obj':.92,'Table_Large.obj':.92}),PROP_COLOR=Object.freeze({'Bookshelf.obj':0x2a1e16,'Table_Large.obj':0x2a1e16});
 function assetName(path){return path.split('/').pop();}
 const mtlPaletteCache=new Map();
 function loadMtlPalette(path){if(!/\.obj$/i.test(path))return Promise.resolve(null);const url=path.replace(/\.obj$/i,'.mtl');if(mtlPaletteCache.has(url))return mtlPaletteCache.get(url);const req=fetch(url).then(r=>r.ok?r.text():null).then(txt=>{if(!txt)return null;const map=new Map();let cur=null;for(const raw of txt.split(/\r?\n/)){const line=raw.trim();if(line.startsWith('newmtl ')){cur=line.slice(7).trim();if(cur&&!map.has(cur))map.set(cur,{color:[.32,.32,.32],spec:[.12,.12,.12],ns:32});}else if(cur&&line.startsWith('Kd ')){const v=line.slice(3).trim().split(/\s+/).map(Number);if(v.length>=3)map.get(cur).color=v.slice(0,3);}else if(cur&&line.startsWith('Ks ')){const v=line.slice(3).trim().split(/\s+/).map(Number);if(v.length>=3)map.get(cur).spec=v.slice(0,3);}else if(cur&&line.startsWith('Ns ')){map.get(cur).ns=Number(line.slice(3).trim())||32;}}return map;}).catch(()=>null);mtlPaletteCache.set(url,req);return req;}
@@ -295,9 +296,9 @@ loadProp('assets/props/Kitchen_Fridge.obj',{x:3.98,y:0,z:-8.08},1.82,Math.PI,0xb
 loadProp('assets/props/Kitchen_Oven.obj',{x:3.33,y:0,z:-8.10},.92,Math.PI,0x34383b,[.85,.8]);
 loadProp('assets/props/Kitchen_Sink.obj',{x:2.25,y:0,z:-8.10},.92,Math.PI,0x7b8589,[.95,.8]);
 loadProp('assets/props/Bathroom_WashingMachine.obj',{x:1.20,y:0,z:-8.08},.92,Math.PI,0xa8adae,[.90,.85]);
-loadProp('assets/props/Table_RoundLarge.obj',{x:-2.48,y:0,z:-9.45},.82,.2+Math.PI/2,0x76543e,[1.9,1.05]);
-loadProp('assets/props/Chair_3.obj',{x:-4.05,y:0,z:-9.10},.78,1.1,0x684b3b,[.75,.75]);
-loadProp('assets/props/Chair_4.obj',{x:-1.15,y:0,z:-10.50},.72,.4,0x62483c,[.72,.72]);
+loadProp('assets/props/Table_Large.obj',{x:-2.48,y:0,z:-9.45},.76,Math.PI/2,0x2a1e16);
+loadProp('assets/props/Chair_3.obj',{x:-3.55,y:0,z:-9.10},.78,1.1,0x684b3b,[.75,.75]);
+loadProp('assets/props/Chair_4.obj',{x:-1.55,y:0,z:-10.30},.72,.4,0x62483c,[.72,.72]);
 // Bedroom — bed setpiece, wardrobe, reading corner.
 loadProp('assets/props/Bookshelf.obj',{x:-3.98,y:0,z:-15.72},1.82,Math.PI/2,0x594638);
 loadProp('assets/props/Chair_2.obj',{x:-2.85,y:0,z:-17.58},.74,.4,0x664b42,[.75,.75]);

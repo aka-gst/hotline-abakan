@@ -12,4 +12,6 @@ This slice does not bundle external sound recordings. Combat and ambience are sy
 Slice 11 keeps the fuller prop/urban library from the user-provided project archives; the associated bundled license texts remain in Game/assets/licenses/.
 
 Interior props (2026-11-28): Ultimate House Interior Pack - June 2020 by Quaternius (CC0 1.0), source ~/dev/___biblio/_3d_2d_Ani/Уровни, карты и сцены/Ultimate House Interior Pack June 2020.zip.
-Used OBJ/MTL in Game/assets/props: Chair_1..4, Table_RoundLarge, Bookshelf, Couch_Medium1, Door_1, NightStand_1, Drawer_1, Houseplant_1, Houseplant_3, Light_Floor1 (kitchen/washing machine/trashcan props were already from the same pack). License text: Game/assets/licenses/ULTIMATE_HOUSE_INTERIOR_LICENSE.txt.
+Used OBJ/MTL in Game/assets/props: Chair_1..4, Bookshelf, Couch_Medium1, Door_1, NightStand_1, Drawer_1, Houseplant_1, Houseplant_3, Light_Floor1 (kitchen/washing machine/trashcan props were already from the same pack). License text: Game/assets/licenses/ULTIMATE_HOUSE_INTERIOR_LICENSE.txt.
+
+Dining table (2026-11-28): Table_Large from Fantasy Props MegaKit [Standard] by Quaternius (CC0 1.0), source ~/dev/___biblio/_3d_2d_Ani/Предметы и пропсы/Fantasy Props MegaKit[Standard].zip (Exports/OBJ/Table_Large.obj). In Game/assets/props: Table_Large.obj + Table_Large.mtl (texture map_* lines removed, game tints by colour). License text: Game/assets/licenses/FANTASY_PROPS_MEGAKIT_LICENSE.txt.
